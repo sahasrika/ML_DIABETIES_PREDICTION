@@ -76,6 +76,11 @@ def predict():
             'message': str(e)
         }), 400
 
+# Ensure model is loaded when the module is imported (important for gunicorn)
+load_model()
+
 if __name__ == '__main__':
-    load_model()
-    app.run(debug=True)
+    # Use PORT env var when available (platforms like Railway/Heroku/Docker)
+    port = int(os.getenv('PORT', 5000))
+    # Bind to all interfaces so the container/platform can route traffic to the app
+    app.run(host='0.0.0.0', port=port, debug=app.config['DEBUG'])
