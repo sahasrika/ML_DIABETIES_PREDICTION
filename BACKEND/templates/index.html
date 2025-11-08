@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>❤️ Diabetes Risk Assessment</h1>
+            <p>Help us understand your health profile</p>
+        </div>
+
+        <form id="assessmentForm" class="assessment-form">
+            <div class="section">
+                <h2>📋 Basic Information</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age (years)</label>
+                        <input type="number" id="age" name="age" required placeholder="Enter your age">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Current Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" required placeholder="Enter your weight">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⚕️ Medical Measurements</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bmi">Body Mass Index (BMI)</label>
+                        <input type="number" id="bmi" name="bmi" step="0.1" required placeholder="e.g., 25.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="bloodGlucose">Blood Glucose Level (mg/dL)</label>
+                        <input type="number" id="bloodGlucose" name="bloodGlucose" required placeholder="e.g., 100">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bloodPressure">Blood Pressure (mm Hg)</label>
+                        <input type="number" id="bloodPressure" name="bloodPressure" required placeholder="e.g., 80">
+                    </div>
+                    <div class="form-group">
+                        <label for="insulin">Insulin Level (µU/mL)</label>
+                        <input type="number" id="insulin" name="insulin" required placeholder="e.g., 80">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="skinThickness">Skin Fold Thickness (mm)</label>
+                        <input type="number" id="skinThickness" name="skinThickness" required placeholder="e.g., 20">
+                    </div>
+                    <div class="form-group">
+                        <label for="familyHistory">Family Diabetes History Score</label>
+                        <input type="number" id="familyHistory" name="familyHistory" step="0.1" required placeholder="e.g., 0.5">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🍽️ Lifestyle & Consumption</h2>
+                <div class="form-group">
+                    <label>Sugar Consumption</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="sugarRarely" name="sugarConsumption" value="0" required>
+                            <label for="sugarRarely">Rarely</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="sugarWeekly" name="sugarConsumption" value="1">
+                            <label for="sugarWeekly">Weekly Once</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="sugarDaily" name="sugarConsumption" value="2">
+                            <label for="sugarDaily">Almost Daily</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Water Consumption</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="waterRarely" name="waterConsumption" value="0" required>
+                            <label for="waterRarely">Rarely</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="waterModerate" name="waterConsumption" value="1">
+                            <label for="waterModerate">Moderate (4-6 glasses)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="waterFrequent" name="waterConsumption" value="2">
+                            <label for="waterFrequent">Frequent (8+ glasses)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Alcohol Consumption</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="alcoholNever" name="alcoholConsumption" value="0" required>
+                            <label for="alcoholNever">Never</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="alcoholRarely" name="alcoholConsumption" value="1">
+                            <label for="alcoholRarely">Rarely</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="alcoholWeekly" name="alcoholConsumption" value="2">
+                            <label for="alcoholWeekly">Weekly</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🏥 Symptoms & Health Changes</h2>
+                <div class="form-group">
+                    <label>Do you feel tired frequently?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="tiredNo" name="tiredness" value="0" required>
+                            <label for="tiredNo">No</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="tiredYes" name="tiredness" value="1">
+                            <label for="tiredYes">Yes</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Frequent urination?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="urinationNo" name="urination" value="0" required>
+                            <label for="urinationNo">No</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="urinationYes" name="urination" value="1">
+                            <label for="urinationYes">Yes</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Sudden weight changes?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="weightNo" name="weightChanges" value="0" required>
+                            <label for="weightNo">No</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="weightYes" name="weightChanges" value="1">
+                            <label for="weightYes">Yes</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Blurred vision?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="visionNo" name="visionProblems" value="0" required>
+                            <label for="visionNo">No</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="visionYes" name="visionProblems" value="1">
+                            <label for="visionYes">Yes</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-assess">Assess Risk</button>
+        </form>
+
+        <div id="resultSection" class="result-section">
+            <h2>Assessment Result</h2>
+            <p id="resultText"></p>
+            <p id="probabilityText"></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('assessmentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                age: document.getElementById('age').value,
+                weight: document.getElementById('weight').value,
+                bmi: document.getElementById('bmi').value,
+                blood_glucose: document.getElementById('bloodGlucose').value,
+                blood_pressure: document.getElementById('bloodPressure').value,
+                insulin: document.getElementById('insulin').value,
+                skin_thickness: document.getElementById('skinThickness').value,
+                family_history: document.getElementById('familyHistory').value,
+                sugar_consumption: document.querySelector('input[name="sugarConsumption"]:checked').value,
+                water_consumption: document.querySelector('input[name="waterConsumption"]:checked').value,
+                alcohol_consumption: document.querySelector('input[name="alcoholConsumption"]:checked').value,
+                tiredness: document.querySelector('input[name="tiredness"]:checked').value,
+                urination: document.querySelector('input[name="urination"]:checked').value,
+                weight_changes: document.querySelector('input[name="weightChanges"]:checked').value,
+                vision_problems: document.querySelector('input[name="visionProblems"]:checked').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:5000/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    const resultSection = document.getElementById('resultSection');
+                    const resultText = document.getElementById('resultText');
+                    const probabilityText = document.getElementById('probabilityText');
+                    
+                    resultText.textContent = `Risk Assessment: ${result.prediction}`;
+                    probabilityText.textContent = `Risk Probability: ${(result.probability * 100).toFixed(2)}%`;
+                    
+                    resultSection.classList.add('show');
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                alert('Error connecting to the server. Please try again.');
+            }
+        });
+
+        // Calculate BMI automatically when weight or height changes
+        document.getElementById('weight').addEventListener('input', calculateBMI);
+        
+        function calculateBMI() {
+            const weight = document.getElementById('weight').value;
+            if (weight) {
+                // Assuming a standard height of 170cm for BMI calculation
+                const heightInMeters = 1.7;
+                const bmi = weight / (heightInMeters * heightInMeters);
+                document.getElementById('bmi').value = bmi.toFixed(1);
+            }
+        }
+    </script>
+</body>
+</html>
