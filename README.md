@@ -87,7 +87,7 @@ cp .env.example .env
 
 3. Run with Gunicorn:
 ```bash
-gunicorn app:app
+gunicorn app: app
 ```
 
 ## Environment Variables
@@ -107,8 +107,8 @@ gunicorn app:app
 
 1. Regularly update dependencies
 2. Monitor application logs
-3. Backup model files
-4. Update model periodically with new data
+3. Back up model files
+4. Update the model periodically with new data
 
 ## Support
 
